@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LicitaPro - Iniciar Sesión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #FF6B6B;
+            --coral-light: #FF8E8E;
+            --coral-dark: #E85555;
+            --text-dark: #2D3748;
+            --text-medium: #4A5568;
+            --text-light: #718096;
+            --bg-input: #F7F7F7;
+            --border-light: #E8E8E8;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+        }
+
+        /* Logo */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--coral), var(--coral-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.25);
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .logo-text span {
+            color: var(--coral);
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        /* Form */
+        .login-form {
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            padding-right: 50px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-input);
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #A0AEC0;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--coral);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .input-icon:hover {
+            color: var(--coral);
+        }
+
+        /* Forgot password */
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .forgot-password a {
+            color: var(--coral);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .forgot-password a:hover {
+            color: var(--coral-dark);
+        }
+
+        /* Submit button */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--coral), var(--coral-light));
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Register link */
+        .register-link {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+
+        .register-link a {
+            color: var(--coral);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Role selector */
+        .role-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .role-btn:hover {
+            border-color: var(--coral-light);
+        }
+
+        .role-btn.active {
+            border-color: var(--coral);
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .role-btn .icon {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .role-btn .text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-light);
+        }
+
+        .divider span {
+            padding: 0 15px;
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        /* Error message */
+        .error-message {
+            background: #FFF5F5;
+            border: 1px solid #FED7D7;
+            color: #C53030;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+            
+            .logo-text {
+                font-size: 26px;
+            }
+            
+            .logo-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-icon">LP</div>
+                <div class="logo-text">Licita<span>Pro</span></div>
+            </div>
+            <p class="logo-subtitle">Innovación en compras y licitaciones</p>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="role-selector">
+            <div class="role-btn active" onclick="selectRole('empresa', this)">
+                <div class="icon">🏢</div>
+                <div class="text">Empresa</div>
+            </div>
+            <div class="role-btn" onclick="selectRole('proveedor', this)">
+                <div class="icon">🏭</div>
+                <div class="text">Proveedor</div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            Usuario o contraseña incorrectos
+        </div>
+
+        <!-- Form -->
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Usuario</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" placeholder="Ingresa tu email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Contraseña</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                    <div class="input-icon" onclick="togglePassword()">
+                        <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Ingresar
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+
+            <p class="register-link">
+                ¿No tienes una cuenta?
+                <a href="registro-licitapro.html">Inscríbete</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        // API URL - detecta automáticamente local o producción
+        const API_URL = window.location.hostname === 'localhost' 
+            ? 'http://localhost:3000/api' 
+            : window.location.origin + '/api';
+            
+        let selectedRole = 'empresa';
+
+        function selectRole(role, element) {
+            selectedRole = role;
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                `;
+            } else {
+                input.type = 'password';
+                icon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                `;
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('errorMessage');
+            const submitBtn = document.querySelector('.btn-submit');
+            
+            errorEl.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Iniciando sesión...';
+            
+            try {
+                // Intentar login con la API
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.token) {
+                    // Verificar que el rol coincida
+                    if (data.role !== selectedRole) {
+                        errorEl.style.display = 'block';
+                        errorEl.textContent = `Este usuario no está registrado como ${selectedRole}`;
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Iniciar Sesión';
+                        return;
+                    }
+                    
+                    // Guardar token y usuario
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('currentUser', JSON.stringify({
+                        id: data._id,
+                        name: data.nombre,
+                        nombreEmpresa: data.nombreEmpresa,
+                        email: data.email,
+                        role: data.role
+                    }));
+                    
+                    window.location.href = 'plataforma-profesional.html';
+                } else {
+                    throw new Error(data.mensaje || 'Credenciales inválidas');
+                }
+            } catch (error) {
+                // Si falla la API, intentar con localStorage (modo offline/demo)
+                console.log('API no disponible, usando modo offline:', error.message);
+                
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                let user = null;
+                
+                if (selectedRole === 'empresa') {
+                    user = users.find(u => u.email.toLowerCase() === email && u.password === password && u.role === 'empresa');
+                    
+                    if (!user) {
+                        for (const empresa of users.filter(u => u.role === 'empresa')) {
+                            const subUsuario = empresa.subUsuarios?.find(
+                                s => s.email.toLowerCase() === email && s.password === password && s.activo !== false
+                            );
+                            
+                            if (subUsuario) {
+                                user = {
+                                    id: empresa.id,
+                                    subUsuarioId: subUsuario.id,
+                                    name: subUsuario.name,
+                                    email: subUsuario.email,
+                                    role: 'empresa',
+                                    empresaId: empresa.id,
+                                    empresaNombre: empresa.name,
+                                    area: subUsuario.area,
+                                    rolInterno: subUsuario.rolInterno,
+                                    esAdmin: subUsuario.rolInterno === 'admin',
+                                    permisos: subUsuario.permisos || null,
+                                    foto: subUsuario.foto || null,
+                                    rating: empresa.rating || 0,
+                                    ratingCount: empresa.ratingCount || 0
+                                };
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    user = users.find(u => u.email.toLowerCase() === email && u.password === password && u.role === 'proveedor');
+                }
+                
+                if (user) {
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    window.location.href = 'plataforma-profesional.html';
+                } else {
+                    errorEl.style.display = 'block';
+                    errorEl.textContent = selectedRole === 'empresa' 
+                        ? 'Email o contraseña de empresa incorrectos'
+                        : 'Email o contraseña de proveedor incorrectos';
+                }
+            }
+            
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Iniciar Sesión';
+        }
+
+        // Demo: crear usuarios de prueba si no existen
+        function initDemoUsers() {
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            if (users.length === 0) {
+                users = [
+                    {
+                        id: 1,
+                        name: 'Empresa Demo S.A.',
+                        email: 'empresa@demo.com',
+                        password: '123456',
+                        role: 'empresa',
+                        rating: 4.5,
+                        ratingCount: 12,
+                        subUsuarios: []
+                    },
+                    {
+                        id: 2,
+                        name: 'Proveedor Demo S.R.L.',
+                        email: 'proveedor@demo.com',
+                        password: '123456',
+                        role: 'proveedor',
+                        rating: 4.2,
+                        ratingCount: 8
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        }
+
+        initDemoUsers();
+    </script>
+</body>
+</html>

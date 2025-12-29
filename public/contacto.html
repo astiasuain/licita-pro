@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - LicitaPro</title>
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --color-coral: #FF6B6B;
+            --color-coral-dark: #E55A5A;
+            --color-wine: #6B1C1C;
+            --color-cyan: #17A2B8;
+            --color-white: #FFFFFF;
+            --color-bg: #F7FAFC;
+            --color-border: #E2E8F0;
+            --color-text-dark: #2D3748;
+            --color-text-medium: #4A5568;
+            --color-text-light: #718096;
+            --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--color-bg);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--color-white);
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--color-coral);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--color-white);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text-dark);
+        }
+
+        .logo-text span {
+            color: var(--color-coral);
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .navbar-menu a {
+            text-decoration: none;
+            color: var(--color-text-medium);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .navbar-menu a:hover,
+        .navbar-menu a.active {
+            color: var(--color-coral);
+        }
+
+        .navbar-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--color-coral);
+            border-radius: 2px;
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--color-coral);
+            color: var(--color-coral);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-coral);
+            color: var(--color-white);
+        }
+
+        .btn-primary {
+            background: var(--color-coral);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-coral-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            padding-top: 80px;
+        }
+
+        /* ========== HERO CONTACTO ========== */
+        .hero-contacto {
+            background: linear-gradient(135deg, var(--color-coral) 0%, #FF8E8E 100%);
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-contacto::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero-contacto::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .hero-contacto h1 {
+            font-size: 42px;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-contacto p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== SECTION CONTACTO ========== */
+        .section-contacto {
+            padding: 80px 60px;
+            background: var(--color-bg);
+        }
+
+        .contacto-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Info lateral */
+        .contacto-info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contacto-info-section h2 {
+            font-size: 24px;
+            color: var(--color-text-dark);
+            margin-bottom: 12px;
+        }
+
+        .contacto-info-section > p {
+            color: var(--color-text-light);
+            font-size: 15px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .contacto-metodos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contacto-metodo {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contacto-metodo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-coral) 0%, #FF8E8E 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contacto-metodo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+        }
+
+        .contacto-metodo-info h4 {
+            font-size: 15px;
+            color: var(--color-text-dark);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contacto-metodo-info p {
+            font-size: 14px;
+            color: var(--color-text-light);
+        }
+
+        .contacto-metodo-info a {
+            color: var(--color-coral);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contacto-metodo-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Horarios */
+        .contacto-horarios {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .contacto-horarios h4 {
+            font-size: 15px;
+            color: var(--color-text-dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contacto-horarios ul {
+            list-style: none;
+        }
+
+        .contacto-horarios li {
+            font-size: 14px;
+            color: var(--color-text-light);
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--color-border);
+        }
+
+        .contacto-horarios li:last-child {
+            border-bottom: none;
+        }
+
+        .contacto-horarios li span:last-child {
+            color: var(--color-text-medium);
+            font-weight: 500;
+        }
+
+        /* Formulario */
+        .contacto-form-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contacto-form-header h2 {
+            font-size: 24px;
+            color: var(--color-text-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .contacto-form-header p {
+            font-size: 14px;
+            color: var(--color-text-light);
+            margin-bottom: 30px;
+        }
+
+        .contacto-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contacto-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .contacto-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .contacto-form-group label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-medium);
+        }
+
+        .contacto-form-group input,
+        .contacto-form-group textarea,
+        .contacto-form-group select {
+            padding: 12px 16px;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: var(--font-family);
+            background: var(--color-bg);
+            transition: var(--transition);
+        }
+
+        .contacto-form-group input:focus,
+        .contacto-form-group textarea:focus,
+        .contacto-form-group select:focus {
+            outline: none;
+            border-color: var(--color-coral);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+        }
+
+        .contacto-form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contacto-submit {
+            background: var(--color-coral);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .contacto-submit:hover {
+            background: var(--color-coral-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--color-text-dark);
+            color: var(--color-white);
+            padding: 40px 60px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: #A0AEC0;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .navbar { padding: 15px 30px; }
+            .navbar-menu { display: none; }
+            .hero-contacto { padding: 60px 30px; }
+            .hero-contacto h1 { font-size: 32px; }
+            .section-contacto { padding: 60px 30px; }
+            .contacto-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-contacto h1 { font-size: 28px; }
+            .hero-contacto p { font-size: 16px; }
+            .contacto-form-row { grid-template-columns: 1fr; }
+            .contacto-form-wrapper, .contacto-info-section { padding: 25px; }
+            .navbar-actions { gap: 10px; }
+            .btn { padding: 10px 16px; font-size: 13px; }
+        }
+
+        /* ========== SUCCESS MESSAGE ========== */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #48BB78 0%, #38A169 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+        }
+
+        .success-message h3 {
+            font-size: 24px;
+            color: var(--color-text-dark);
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: var(--color-text-light);
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="landing-licitapro.html" class="navbar-logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+            </div>
+            <div class="logo-text">Licita<span>Pro</span></div>
+        </a>
+
+        <div class="navbar-menu">
+            <a href="landing-licitapro.html">Inicio</a>
+            <a href="landing-licitapro.html#porque">¿Por qué LicitaPro?</a>
+            <a href="landing-licitapro.html#cifras">Cifras</a>
+            <a href="landing-licitapro.html#pasos">Cómo funciona</a>
+            <a href="contacto.html" class="active">Contacto</a>
+        </div>
+
+        <div class="navbar-actions">
+            <a href="login-licitapro.html" class="btn btn-outline">Iniciar Sesión</a>
+            <a href="registro-licitapro.html" class="btn btn-primary">Registrarse</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Hero -->
+        <section class="hero-contacto">
+            <h1>¿Tienes dudas? Hablemos</h1>
+            <p>Nuestro equipo está listo para resolver tus consultas y guiarte en la optimización de tu cadena de abastecimiento.</p>
+        </section>
+
+        <!-- Contacto -->
+        <section class="section-contacto">
+            <div class="contacto-container">
+                <!-- Info lateral -->
+                <div class="contacto-info-section">
+                    <h2>Información de contacto</h2>
+                    <p>Mejora la gestión de tus procesos de abastecimiento y simplifica el manejo de facturas y pagos a proveedores.</p>
+
+                    <div class="contacto-metodos">
+                        <div class="contacto-metodo">
+                            <div class="contacto-metodo-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contacto-metodo-info">
+                                <h4>Email</h4>
+                                <p><a href="/cdn-cgi/l/email-protection#9cfff3f2e8fdffe8f3dcf0f5fff5e8fdeceef3b2fff3f1"><span class="__cf_email__" data-cfemail="492a26273d282a3d260925202a203d28393b26672a2624">[email&#160;protected]</span></a></p>
+                            </div>
+                        </div>
+
+                        <div class="contacto-metodo">
+                            <div class="contacto-metodo-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="contacto-metodo-info">
+                                <h4>Teléfono</h4>
+                                <p><a href="tel:+5411555550000">+54 11 5555-0000</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contacto-metodo">
+                            <div class="contacto-metodo-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="contacto-metodo-info">
+                                <h4>Ubicación</h4>
+                                <p>Buenos Aires, Argentina</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contacto-horarios">
+                        <h4>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            Horarios de atención
+                        </h4>
+                        <ul>
+                            <li><span>Lunes a Viernes</span> <span>9:00 - 18:00</span></li>
+                            <li><span>Sábados</span> <span>10:00 - 14:00</span></li>
+                            <li><span>Domingos</span> <span>Cerrado</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="contacto-form-wrapper">
+                    <div id="formContainer">
+                        <div class="contacto-form-header">
+                            <h2>Envíanos un mensaje</h2>
+                            <p>Completa el formulario y te responderemos a la brevedad.</p>
+                        </div>
+
+                        <form class="contacto-form" id="contactoForm" onsubmit="enviarContacto(event)">
+                            <div class="contacto-form-row">
+                                <div class="contacto-form-group">
+                                    <label>Nombre *</label>
+                                    <input type="text" id="contactoNombre" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="contacto-form-group">
+                                    <label>Apellido *</label>
+                                    <input type="text" id="contactoApellido" placeholder="Tu apellido" required>
+                                </div>
+                            </div>
+                            <div class="contacto-form-row">
+                                <div class="contacto-form-group">
+                                    <label>Email *</label>
+                                    <input type="email" id="contactoEmail" placeholder="tu@email.com" required>
+                                </div>
+                                <div class="contacto-form-group">
+                                    <label>Teléfono</label>
+                                    <input type="tel" id="contactoTelefono" placeholder="+54 11 1234-5678">
+                                </div>
+                            </div>
+                            <div class="contacto-form-row">
+                                <div class="contacto-form-group">
+                                    <label>Empresa *</label>
+                                    <input type="text" id="contactoEmpresa" placeholder="Nombre de tu empresa" required>
+                                </div>
+                                <div class="contacto-form-group">
+                                    <label>Tipo de consulta</label>
+                                    <select id="contactoTipo">
+                                        <option value="">Seleccionar...</option>
+                                        <option value="empresa">Soy una empresa compradora</option>
+                                        <option value="proveedor">Soy proveedor</option>
+                                        <option value="demo">Quiero una demostración</option>
+                                        <option value="soporte">Soporte técnico</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="contacto-form-group">
+                                <label>Mensaje *</label>
+                                <textarea id="contactoMensaje" placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+                            </div>
+                            <button type="submit" class="contacto-submit">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                Enviar mensaje
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>¡Mensaje enviado!</h3>
+                        <p>Gracias por contactarnos. Te responderemos a la brevedad.</p>
+                        <button onclick="resetForm()" class="btn btn-primary" style="margin-top: 20px;">Enviar otro mensaje</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 LicitaPro - Todos los derechos reservados | Innovación en compras y abastecimiento</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        function enviarContacto(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('contactoNombre').value;
+            const apellido = document.getElementById('contactoApellido').value;
+            const email = document.getElementById('contactoEmail').value;
+            const telefono = document.getElementById('contactoTelefono').value;
+            const empresa = document.getElementById('contactoEmpresa').value;
+            const tipo = document.getElementById('contactoTipo').value;
+            const mensaje = document.getElementById('contactoMensaje').value;
+            
+            // Guardar en localStorage
+            const contactos = JSON.parse(localStorage.getItem('contactos')) || [];
+            contactos.push({
+                id: Date.now(),
+                nombre,
+                apellido,
+                email,
+                telefono,
+                empresa,
+                tipo,
+                mensaje,
+                fecha: new Date().toISOString(),
+                leido: false
+            });
+            localStorage.setItem('contactos', JSON.stringify(contactos));
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+        }
+
+        function resetForm() {
+           

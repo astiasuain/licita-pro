@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LicitaPro Admin - Panel de Administración</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #F7FAFC; min-height: 100vh; }
+        .login-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #FF6B6B 100%); padding: 20px; }
+        .login-box { background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); width: 100%; max-width: 420px; overflow: hidden; }
+        .login-header { background: #FF6B6B; padding: 30px; text-align: center; color: white; }
+        .login-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+        .login-header p { opacity: 0.9; font-size: 14px; }
+        .login-header .admin-badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; font-size: 12px; margin-top: 10px; font-weight: 500; }
+        .login-form { padding: 35px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #2D3748; font-weight: 500; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 14px 16px; border: 1px solid #E2E8F0; border-radius: 10px; font-size: 14px; transition: all 0.3s; background: #F7FAFC; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #FF6B6B; background: white; box-shadow: 0 0 0 3px rgba(255,107,107,0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .btn-primary { width: 100%; padding: 14px; background: #FF6B6B; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { background: #e55a5a; transform: translateY(-2px); box-shadow: 0 5px 20px rgba(255,107,107,0.3); }
+        .login-footer { text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #E2E8F0; }
+        .login-footer a { color: #FF6B6B; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .login-footer a:hover { text-decoration: underline; }
+        .login-links { display: flex; justify-content: space-between; margin-top: 15px; }
+        .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
+        .alert-error { background: #FED7D7; color: #C53030; border: 1px solid #FC8181; }
+        .alert-success { background: #C6F6D5; color: #276749; border: 1px solid #68D391; }
+        .alert-warning { background: #FEFCBF; color: #975A16; border: 1px solid #F6E05E; }
+        .admin-layout { display: none; min-height: 100vh; }
+        .admin-layout.active { display: flex; }
+        .sidebar { width: 280px; background: white; min-height: 100vh; position: fixed; left: 0; top: 0; overflow-y: auto; border-right: 1px solid #E2E8F0; }
+        .sidebar-header { padding: 25px 20px; border-bottom: 1px solid #E2E8F0; }
+        .sidebar-header h1 { color: #FF6B6B; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .sidebar-header h1 span { background: #FF6B6B; color: white; padding: 3px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+        .sidebar-user { padding: 20px; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; gap: 12px; }
+        .sidebar-user-avatar { width: 45px; height: 45px; background: #FF6B6B; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 18px; }
+        .sidebar-user-info h3 { color: #2D3748; font-size: 14px; font-weight: 600; }
+        .sidebar-user-info p { color: #718096; font-size: 12px; margin-top: 2px; }
+        .sidebar-menu { padding: 20px 0; }
+        .menu-section { padding: 0 20px; margin-bottom: 20px; }
+        .menu-section-title { color: #A0AEC0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #4A5568; cursor: pointer; transition: all 0.3s; border-radius: 10px; margin-bottom: 4px; }
+        .menu-item:hover { background: #FFF5F5; color: #FF6B6B; }
+        .menu-item.active { background: #FFF5F5; color: #FF6B6B; }
+        .menu-item svg { width: 20px; height: 20px; }
+        .menu-item span { font-size: 14px; font-weight: 500; }
+        .menu-item .badge { margin-left: auto; background: #FF6B6B; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+        .main-content { flex: 1; margin-left: 280px; padding: 30px; background: #F7FAFC; min-height: 100vh; }
+        .page-header { margin-bottom: 30px; }
+        .page-header h1 { color: #2D3748; font-size: 28px; font-weight: 700; }
+        .page-header p { color: #718096; font-size: 14px; margin-top: 5px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; border-radius: 12px; padding: 24px; border: 1px solid #E2E8F0; display: flex; align-items: center; gap: 16px; }
+        .stat-card-icon { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .stat-card-icon.coral { background: rgba(255,107,107,0.1); color: #FF6B6B; }
+        .stat-card-icon.blue { background: rgba(66,153,225,0.1); color: #4299E1; }
+        .stat-card-icon.green { background: rgba(72,187,120,0.1); color: #48BB78; }
+        .stat-card-icon.purple { background: rgba(159,122,234,0.1); color: #9F7AEA; }
+        .stat-card-icon.orange { background: rgba(237,137,54,0.1); color: #ED8936; }
+        .stat-card-icon svg { width: 28px; height: 28px; }
+        .stat-card-info h3 { color: #2D3748; font-size: 28px; font-weight: 700; }
+        .stat-card-info p { color: #718096; font-size: 14px; margin-top: 2px; }
+        .card { background: white; border-radius: 12px; border: 1px solid #E2E8F0; margin-bottom: 20px; }
+        .card-header { padding: 20px 24px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+        .card-header h2 { color: #2D3748; font-size: 18px; font-weight: 600; }
+        .card-body { padding: 24px; }
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 12px 16px; background: #F7FAFC; color: #4A5568; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E2E8F0; }
+        td { padding: 16px; border-bottom: 1px solid #E2E8F0; color: #2D3748; font-size: 14px; }
+        tr:hover { background: #F7FAFC; }
+        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+        .status-badge.pending { background: #FEFCBF; color: #975A16; }
+        .status-badge.approved { background: #C6F6D5; color: #276749; }
+        .status-badge.rejected { background: #FED7D7; color: #C53030; }
+        .status-badge.active { background: #C6F6D5; color: #276749; }
+        .status-badge.inactive { background: #E2E8F0; color: #718096; }
+        .user-cell { display: flex; align-items: center; gap: 12px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: #FF6B6B; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; }
+        .user-avatar.empresa { background: #4299E1; }
+        .user-avatar.proveedor { background: #48BB78; }
+        .user-info h4 { color: #2D3748; font-size: 14px; font-weight: 600; }
+        .user-info p { color: #718096; font-size: 12px; }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s; border: none; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .btn-approve { background: #48BB78; color: white; }
+        .btn-approve:hover { background: #38A169; }
+        .btn-reject { background: #E53E3E; color: white; }
+        .btn-reject:hover { background: #C53030; }
+        .btn-view { background: #4299E1; color: white; }
+        .btn-view:hover { background: #3182CE; }
+        .btn-outline { background: white; border: 1px solid #E2E8F0; color: #4A5568; }
+        .btn-outline:hover { background: #F7FAFC; border-color: #CBD5E0; }
+        .btn-coral { background: #FF6B6B; color: white; }
+        .btn-coral:hover { background: #e55a5a; }
+        .action-buttons { display: flex; gap: 8px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .filters-bar { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-group { display: flex; align-items: center; gap: 8px; }
+        .filter-group label { color: #4A5568; font-size: 13px; font-weight: 500; }
+        .filter-group select, .filter-group input { padding: 8px 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 13px; background: white; }
+        .search-box { flex: 1; max-width: 300px; position: relative; }
+        .search-box input { width: 100%; padding: 10px 16px 10px 40px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 14px; background: white; }
+        .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #A0AEC0; }
+        .empty-state { text-align: center; padding: 60px 20px; }
+        .empty-state-icon { width: 80px; height: 80px; background: rgba(255,107,107,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .empty-state-icon svg { width: 40px; height: 40px; color: #FF6B6B; }
+        .empty-state h3 { color: #2D3748; font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .empty-state p { color: #718096; font-size: 14px; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal { background: white; border-radius: 16px; max-width: 600px; width: 95%; max-height: 90vh; overflow-y: auto; transform: translateY(-20px); transition: all 0.3s; }
+        .modal-overlay.active .modal { transform: translateY(0); }
+        .modal-header { padding: 20px 24px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h2 { color: #2D3748; font-size: 20px; font-weight: 600; }
+        .modal-close { background: none; border: none; color: #718096; cursor: pointer; padding: 5px; }
+        .modal-close:hover { color: #2D3748; }
+        .modal-body { padding: 24px; }
+        .modal-footer { padding: 16px 24px; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 12px; }
+        .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .detail-item { padding: 16px; background: #F7FAFC; border-radius: 8px; }
+        .detail-item label { display: block; color: #718096; font-size: 12px; font-weight: 500; margin-bottom: 4px; text-transform: uppercase; }
+        .detail-item span { color: #2D3748; font-size: 15px; font-weight: 500; }
+        .detail-full { grid-column: span 2; }
+        .logout-btn { margin: 20px; padding: 12px; background: #FFF5F5; color: #FF6B6B; border: none; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 500; transition: all 0.3s; width: calc(100% - 40px); }
+        .logout-btn:hover { background: #FF6B6B; color: white; }
+
+        /* ========== CONFIG CARDS ========== */
+        .config-card { background: white; border-radius: 12px; border: 1px solid #E2E8F0; margin-bottom: 16px; overflow: hidden; transition: all 0.3s; }
+        .config-card.disabled { opacity: 0.7; }
+        .config-card.disabled .config-body { display: none; }
+        .config-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; cursor: pointer; transition: background 0.2s; }
+        .config-header:hover { background: #F7FAFC; }
+        .config-title { display: flex; align-items: center; gap: 12px; }
+        .config-icon { font-size: 20px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255,107,107,0.1); border-radius: 10px; }
+        .config-title > span:nth-child(2) { font-size: 16px; font-weight: 600; color: #2D3748; }
+        .config-count { font-size: 13px; color: #718096; background: #EDF2F7; padding: 4px 12px; border-radius: 20px; margin-left: 8px; }
+        .config-body { padding: 0 24px 24px 24px; border-top: 1px solid #E2E8F0; display: none; }
+        .config-body.open { display: block; padding-top: 20px; }
+        
+        /* Config List Style */
+        .config-list { border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; }
+        .config-list-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #E2E8F0; transition: background 0.2s; }
+        .config-list-item:last-child { border-bottom: none; }
+        .config-list-item:hover { background: #F7FAFC; }
+        .config-list-item.inactive { background: #F7FAFC; opacity: 0.6; }
+        .config-list-item-name { font-size: 14px; color: #2D3748; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .config-list-item-name .obligatorio { font-size: 11px; background: #FF6B6B; color: white; padding: 2px 8px; border-radius: 10px; }
+        .config-list-item-actions { display: flex; gap: 8px; }
+        .config-list-item-actions button { background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; transition: all 0.2s; color: #718096; }
+        .config-list-item-actions button:hover { background: #EDF2F7; color: #2D3748; }
+        .config-list-item-actions button.delete:hover { background: #FED7D7; color: #C53030; }
+        
+        .config-add-btn { background: none; border: 2px dashed #CBD5E0; color: #718096; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; margin-top: 16px; width: 100%; }
+        .config-add-btn:hover { border-color: #FF6B6B; color: #FF6B6B; }
+        
+        .config-empty { text-align: center; padding: 30px; color: #718096; font-size: 14px; }
+        
+        /* Switch Toggle - Green ON, Coral OFF */
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #FF6B6B; transition: 0.3s; border-radius: 28px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%; }
+        input:checked + .slider { background-color: #48BB78; }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; position: relative; }
+            .main-content { margin-left: 0; }
+            .admin-layout { flex-direction: column; }
+            .form-row, .detail-grid { grid-template-columns: 1fr; }
+            .detail-full { grid-column: span 1; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <h1>🚀 LicitaPro</h1>
+            <p>Plataforma de Licitaciones</p>
+            <span class="admin-badge">Panel de Administración</span>
+        </div>
+        <div id="loginForm" class="login-form">
+            <div id="loginAlert"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="admin@licitapro.com"></div>
+            <div class="form-group"><label>Contraseña</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+            <button class="btn-primary" onclick="handleLogin()">Iniciar Sesión</button>
+            <div class="login-footer"><div class="login-links"><a href="#" onclick="showForgotPassword()">¿Olvidaste tu contraseña?</a><a href="#" onclick="showRegister()">Registrarse</a></div></div>
+        </div>
+        <div id="registerForm" class="login-form" style="display:none;">
+            <div id="registerAlert"></div>
+            <div class="form-row"><div class="form-group"><label>Nombre</label><input type="text" id="regNombre" placeholder="Juan"></div><div class="form-group"><label>Apellido</label><input type="text" id="regApellido" placeholder="Pérez"></div></div>
+            <div class="form-group"><label>Cargo</label><input type="text" id="regCargo" placeholder="Gerente"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="tu@email.com"></div>
+            <div class="form-group"><label>Contraseña</label><input type="password" id="regPassword" placeholder="Mínimo 6 caracteres"></div>
+            <div class="form-group"><label>Confirmar Contraseña</label><input type="password" id="regPasswordConfirm" placeholder="Repetir"></div>
+            <button class="btn-primary" onclick="handleRegister()">Enviar Solicitud</button>
+            <div class="login-footer"><a href="#" onclick="showLogin()">← Volver al login</a></div>
+        </div>
+        <div id="forgotForm" class="login-form" style="display:none;">
+            <div id="forgotAlert"></div>
+            <p style="color:#718096;font-size:14px;margin-bottom:20px;">Ingresa tu email para recuperar tu contraseña.</p>
+            <div class="form-group"><label>Email</label><input type="email" id="forgotEmail" placeholder="tu@email.com"></div>
+            <button class="btn-primary" onclick="handleForgotPassword()">Enviar Instrucciones</button>
+            <div class="login-footer"><a href="#" onclick="showLogin()">← Volver al login</a></div>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header"><h1>🚀 LicitaPro <span>ADMIN</span></h1></div>
+        <div class="sidebar-user">
+            <div class="sidebar-user-avatar" id="sidebarAvatar">A</div>
+            <div class="sidebar-user-info"><h3 id="sidebarUserName">Admin</h3><p id="sidebarUserRole">Super Administrador</p></div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-item active" onclick="showSection('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Inicio</span></div>
+            </div>
+            <div class="menu-section">
+                <div class="menu-section-title">Usuarios</div>
+                <div class="menu-item" onclick="showSection('pendientes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Pendientes</span><span class="badge" id="badgePendientes">0</span></div>
+                <div class="menu-item" onclick="showSection('empresas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Empresas</span></div>
+                <div class="menu-item" onclick="showSection('proveedores')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Proveedores</span></div>
+            </div>
+            <div class="menu-section">
+                <div class="menu-section-title">Gestión</div>
+                <div class="menu-item" onclick="showSection('licitaciones')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span>Licitaciones</span></div>
+                <div class="menu-item" onclick="showSection('ordenesCompra')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span>Órdenes de Compra</span></div>
+            </div>
+            <div class="menu-section">
+                <div class="menu-section-title">Configuración</div>
+                <div class="menu-item" onclick="showSection('configuraciones')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Configuraciones</span></div>
+            </div>
+            <div class="menu-section" id="superAdminSection">
+                <div class="menu-section-title">Super Admin</div>
+                <div class="menu-item" onclick="showSection('administradores')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Administradores</span></div>
+                <div class="menu-item" onclick="showSection('historial')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Historial</span></div>
+            </div>
+        </nav>
+        <button class="logout-btn" onclick="handleLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>Cerrar Sesión</button>
+    </aside>
+
+    <main class="main-content">
+        <!-- Dashboard -->
+        <section id="sectionDashboard" class="section active">
+            <div class="page-header"><h1>Dashboard</h1><p>Resumen general de la plataforma</p></div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-card-icon coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div><div class="stat-card-info"><h3 id="statPendientes">0</h3><p>Pendientes de aprobar</p></div></div>
+                <div class="stat-card"><div class="stat-card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div><div class="stat-card-info"><h3 id="statEmpresas">0</h3><p>Empresas registradas</p></div></div>
+                <div class="stat-card"><div class="stat-card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><div class="stat-card-info"><h3 id="statProveedores">0</h3><p>Proveedores registrados</p></div></div>
+                <div class="stat-card"><div class="stat-card-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg></div><div class="stat-card-info"><h3 id="statLicitaciones">0</h3><p>Licitaciones totales</p></div></div>
+                <div class="stat-card"><div class="stat-card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div><div class="stat-card-info"><h3 id="statOC">0</h3><p>Órdenes de compra</p></div></div>
+            </div>
+            <div class="card"><div class="card-header"><h2>Actividad Reciente</h2></div><div class="card-body"><div id="recentActivity"></div></div></div>
+        </section>
+
+        <!-- Pendientes -->
+        <section id="sectionPendientes" class="section">
+            <div class="page-header"><h1>Solicitudes Pendientes</h1><p>Usuarios esperando aprobación</p></div>
+            <div class="card"><div class="card-header"><h2>Pendientes de Aprobación</h2></div><div class="card-body"><div class="table-container"><table><thead><tr><th>Usuario</th><th>Tipo</th><th>Email</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody id="tablaPendientes"></tbody></table></div><div id="emptyPendientes" class="empty-state" style="display:none;"><div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div><h3>No hay solicitudes pendientes</h3><p>Todas las solicitudes han sido procesadas</p></div></div></div>
+        </section>
+
+        <!-- Empresas -->
+        <section id="sectionEmpresas" class="section">
+            <div class="page-header"><h1>Empresas</h1><p>Gestión de empresas registradas</p></div>
+            <div class="filters-bar"><div class="search-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="searchEmpresas" placeholder="Buscar..." oninput="filtrarEmpresas()"></div><div class="filter-group"><label>Estado:</label><select id="filterEstadoEmpresa" onchange="filtrarEmpresas()"><option value="">Todos</option><option value="activo">Activos</option><option value="inactivo">Inactivos</option></select></div></div>
+            <div class="card"><div class="card-body"><div class="table-container"><table><thead><tr><th>Empresa</th><th>CUIT</th><th>Licitaciones</th><th>Estado</th><th>Registro</th><th>Acciones</th></tr></thead><tbody id="tablaEmpresas"></tbody></table></div></div></div>
+        </section>
+
+        <!-- Proveedores -->
+        <section id="sectionProveedores" class="section">
+            <div class="page-header"><h1>Proveedores</h1><p>Gestión de proveedores registrados</p></div>
+            <div class="filters-bar"><div class="search-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="searchProveedores" placeholder="Buscar..." oninput="filtrarProveedores()"></div><div class="filter-group"><label>Rubro:</label><select id="filterRubroProveedor" onchange="filtrarProveedores()"><option value="">Todos</option></select></div><div class="filter-group"><label>Estado:</label><select id="filterEstadoProveedor" onchange="filtrarProveedores()"><option value="">Todos</option><option value="activo">Activos</option><option value="inactivo">Inactivos</option></select></div></div>
+            <div class="card"><div class="card-body"><div class="table-container"><table><thead><tr><th>Proveedor</th><th>CUIT</th><th>Rubros</th><th>Propuestas</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaProveedores"></tbody></table></div></div></div>
+        </section>
+
+        <!-- Licitaciones -->
+        <section id="sectionLicitaciones" class="section">
+            <div class="page-header"><h1>Licitaciones</h1><p>Todas las licitaciones</p></div>
+            <div class="filters-bar"><div class="search-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="searchLicitaciones" placeholder="Buscar..." oninput="filtrarLicitaciones()"></div><div class="filter-group"><label>Estado:</label><select id="filterEstadoLicitacion" onchange="filtrarLicitaciones()"><option value="">Todos</option><option value="abierta">Abiertas</option><option value="cerrada">Cerradas</option><option value="adjudicada">Adjudicadas</option></select></div><div class="filter-group"><label>Categoría:</label><select id="filterCategoriaLicitacion" onchange="filtrarLicitaciones()"><option value="">Todas</option></select></div></div>
+            <div class="card"><div class="card-body"><div class="table-container"><table><thead><tr><th>Título</th><th>Empresa</th><th>Categoría</th><th>Presupuesto</th><th>Estado</th><th>Fecha Límite</th><th>Acciones</th></tr></thead><tbody id="tablaLicitaciones"></tbody></table></div></div></div>
+        </section>
+
+        <!-- Órdenes de Compra -->
+        <section id="sectionOrdenesCompra" class="section">
+            <div class="page-header"><h1>Órdenes de Compra</h1><p>Todas las OC generadas</p></div>
+            <div class="card"><div class="card-body"><div class="table-container"><table><thead><tr><th>N° OC</th><th>Licitación</th><th>Empresa</th><th>Proveedor</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaOC"></tbody></table></div></div></div>
+        </section>
+
+        <!-- Configuraciones (Unificado) -->
+        <section id="sectionConfiguraciones" class="section">
+            <div class="page-header"><h1>Configuraciones</h1><p>Activa o desactiva las opciones disponibles en LicitaPro</p></div>
+            
+            <!-- Categorías -->
+            <div class="config-card" id="configCategorias">
+                <div class="config-header" onclick="toggleConfigSection('categorias')">
+                    <div class="config-title">
+                        <span class="config-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></span>
+                        <span>Categorías</span>
+                        <span class="config-count" id="countCategorias">0 activas</span>
+                    </div>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="switchCategorias" onchange="toggleConfigEnabled('categorias')" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="config-body" id="bodyCategorias">
+                    <div class="config-list" id="listCategorias"></div>
+                    <button class="config-add-btn" onclick="mostrarModalCategoria()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Agregar categoría</button>
+                </div>
+            </div>
+            
+            <!-- Rubros -->
+            <div class="config-card" id="configRubros">
+                <div class="config-header" onclick="toggleConfigSection('rubros')">
+                    <div class="config-title">
+                        <span class="config-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>
+                        <span>Rubros de Proveedores</span>
+                        <span class="config-count" id="countRubros">0 activos</span>
+                    </div>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="switchRubros" onchange="toggleConfigEnabled('rubros')" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="config-body" id="bodyRubros">
+                    <div class="config-list" id="listRubros"></div>
+                    <button class="config-add-btn" onclick="mostrarModalRubro()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Agregar rubro</button>
+                </div>
+            </div>
+            
+            <!-- Formas de Pago -->
+            <div class="config-card" id="configFormasPago">
+                <div class="config-header" onclick="toggleConfigSection('formasPago')">
+                    <div class="config-title">
+                        <span class="config-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></span>
+                        <span>Formas de Pago</span>
+                        <span class="config-count" id="countFormasPago">0 activas</span>
+                    </div>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="switchFormasPago" onchange="toggleConfigEnabled('formasPago')" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="config-body" id="bodyFormasPago">
+                    <div class="config-list" id="listFormasPago"></div>
+                    <button class="config-add-btn" onclick="mostrarModalFormaPago()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Agregar forma de pago</button>
+                </div>
+            </div>
+            
+            <!-- Condiciones de Envío -->
+            <div class="config-card" id="configCondicionesEnvio">
+                <div class="config-header" onclick="toggleConfigSection('condicionesEnvio')">
+                    <div class="config-title">
+                        <span class="config-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></span>
+                        <span>Condiciones de Envío</span>
+                        <span class="config-count" id="countCondicionesEnvio">0 activas</span>
+                    </div>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="switchCondicionesEnvio" onchange="toggleConfigEnabled('condicionesEnvio')" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="config-body" id="bodyCondicionesEnvio">
+                    <div class="config-list" id="listCondicionesEnvio"></div>
+                    <button class="config-add-btn" onclick="mostrarModalCondicionEnvio()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Agregar condición</button>
+                </div>
+            </div>
+            
+            <!-- Documentos Exigibles -->
+            <div class="config-card" id="configDocumentos">
+                <div class="config-header" onclick="toggleConfigSection('documentos')">
+                    <div class="config-title">
+                        <span class="config-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>
+                        <span>Documentos Exigibles</span>
+                        <span class="config-count" id="countDocumentos">0 activos</span>
+                    </div>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="switchDocumentos" onchange="toggleConfigEnabled('documentos')" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="config-body" id="bodyDocumentos">
+                    <div class="config-list" id="listDocumentos"></div>
+                    <button class="config-add-btn" onclick="mostrarModalDocumento()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Agregar documento</button>
+                </div>
+            </div>
+            
+            <!-- Permisos -->
+            <div class="config-card" id="configPermisos">
+                <div class="config-header" onclick="toggleConfigSection('permisos')">
+                    <div class="config-title">
+                        <span class="config-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+                        <span>Permisos de Usuarios</span>
+                        <span class="config-count" id="countPermisos">0 activos</span>
+                    </div>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="switchPermisos" onchange="toggleConfigEnabled('permisos')" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="config-body" id="bodyPermisos">
+                    <div class="config-list" id="listPermisos"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Administradores -->
+        <section id="sectionAdministradores" class="section">
+            <div class="page-header"><h1>Administradores</h1><p>Gestionar usuarios del panel</p></div>
+            <div class="card"><div class="card-header"><h2>Admins Pendientes</h2></div><div class="card-body"><div class="table-container"><table><thead><tr><th>Nombre</th><th>Email</th><th>Cargo</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody id="tablaAdminsPendientes"></tbody></table></div></div></div>
+            <div class="card"><div class="card-header"><h2>Admins Activos</h2></div><div class="card-body"><div class="table-container"><table><thead><tr><th>Nombre</th><th>Email</th><th>Cargo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaAdminsActivos"></tbody></table></div></div></div>
+        </section>
+
+        <!-- Historial -->
+        <section id="sectionHistorial" class="section">
+            <div class="page-header"><h1>Historial</h1><p>Registro de acciones</p></div>
+            <div class="card"><div class="card-body"><div class="table-container"><table><thead><tr><th>Fecha</th><th>Admin</th><th>Acción</th><th>Detalles</th></tr></thead><tbody id="tablaHistorial"></tbody></table></div></div></div>
+        </section>
+    </main>
+</div>
+
+<!-- Modales -->
+<div id="modalUsuario" class="modal-overlay"><div class="modal"><div class="modal-header"><h2>Detalle de Usuario</h2><button class="modal-close" onclick="cerrarModal('modalUsuario')">✕</button></div><div class="modal-body"><div id="detalleUsuarioContent"></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="cerrarModal('modalUsuario')">Cerrar</button></div></div></div>
+
+<div id="modalCategoria" class="modal-overlay"><div class="modal"><div class="modal-header"><h2 id="modalCategoriaTitle">Agregar Categoría</h2><button class="modal-close" onclick="cerrarModal('modalCategoria')">✕</button></div><div class="modal-body"><input type="hidden" id="categoriaEditId"><div class="form-group"><label>Nombre</label><input type="text" id="categoriaNombre" placeholder="Ej: Tecnología"></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="cerrarModal('modalCategoria')">Cancelar</button><button class="btn btn-coral" onclick="guardarCategoria()">Guardar</button></div></div></div>
+
+<div id="modalRubro" class="modal-overlay"><div class="modal"><div class="modal-header"><h2 id="modalRubroTitle">Agregar Rubro</h2><button class="modal-close" onclick="cerrarModal('modalRubro')">✕</button></div><div class="modal-body"><input type="hidden" id="rubroEditId"><div class="form-group"><label>Nombre</label><input type="text" id="rubroNombre" placeholder="Ej: Construcción"></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="cerrarModal('modalRubro')">Cancelar</button><button class="btn btn-coral" onclick="guardarRubro()">Guardar</button></div></div></div>
+
+<div id="modalFormaPago" class="modal-overlay"><div class="modal"><div class="modal-header"><h2 id="modalFormaPagoTitle">Agregar Forma de Pago</h2><button class="modal-close" onclick="cerrarModal('modalFormaPago')">✕</button></div><div class="modal-body"><input type="hidden" id="formaPagoEditId"><div class="form-group"><label>Nombre</label><input type="text" id="formaPagoNombre" placeholder="Ej: Transferencia bancaria"></div><div class="form-group"><label>Descripción (opcional)</label><input type="text" id="formaPagoDescripcion" placeholder="Ej: Pago a 30 días"></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="cerrarModal('modalFormaPago')">Cancelar</button><button class="btn btn-coral" onclick="guardarFormaPago()">Guardar</button></div></div></div>
+
+<div id="modalCondicionEnvio" class="modal-overlay"><div class="modal"><div class="modal-header"><h2 id="modalCondicionEnvioTitle">Agregar Condición de Envío</h2><button class="modal-close" onclick="cerrarModal('modalCondicionEnvio')">✕</button></div><div class="modal-body"><input type="hidden" id="condicionEnvioEditId"><div class="form-group"><label>Nombre</label><input type="text" id="condicionEnvioNombre" placeholder="Ej: Entrega en destino"></div><div class="form-group"><label>Descripción (opcional)</label><input type="text" id="condicionEnvioDescripcion" placeholder="Ej: El proveedor entrega en domicilio del cliente"></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="cerrarModal('modalCondicionEnvio')">Cancelar</button><button class="btn btn-coral" onclick="guardarCondicionEnvio()">Guardar</button></div></div></div>
+
+<div id="modalDocumento" class="modal-overlay"><div class="modal"><div class="modal-header"><h2 id="modalDocumentoTitle">Agregar Documento</h2><button class="modal-close" onclick="cerrarModal('modalDocumento')">✕</button></div><div class="modal-body"><input type="hidden" id="documentoEditId"><div class="form-group"><label>Nombre</label><input type="text" id="documentoNombre" placeholder="Ej: Constancia de AFIP"></div><div class="form-group"><label>Descripción (opcional)</label><input type="text" id="documentoDescripcion" placeholder="Ej: Constancia de inscripción actualizada"></div><div class="form-group"><label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" id="documentoObligatorio" style="width: auto;"> Documento obligatorio por defecto</label></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="cerrarModal('modalDocumento')">Cancelar</button><button class="btn btn-coral" onclick="guardarDocumento()">Guardar</button></div></div></div>
+
+<script src="admin-app.js"></script>
+</body>
+</html>
